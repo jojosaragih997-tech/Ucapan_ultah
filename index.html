@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081326">
+<title>Selamat Ulang Tahun, Pak</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+:root{--navy:#081326;--gold:#c9a45e;--cream:#f3eee4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:#050b15;color:var(--cream);font-family:Montserrat,Arial,sans-serif;display:grid;place-items:center;overflow:hidden}
+.card{position:relative;width:min(100vw,430px);height:min(100svh,860px);min-height:620px;background:radial-gradient(ellipse at 50% 48%,#101e36 0%,#0a162b 58%,#071225 100%);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:34px 28px}
+.card:before{content:"";position:absolute;inset:10px;border:1px solid rgba(201,164,94,.72);border-radius:3px;pointer-events:none}
+.card:after{content:"";position:absolute;inset:17px;border:1px solid rgba(201,164,94,.18);pointer-events:none}
+.orbit{position:absolute;width:330px;height:330px;border:1px solid rgba(201,164,94,.09);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.orbit.two{width:440px;height:440px}.orbit.three{width:550px;height:550px}
+.star{position:absolute;color:var(--gold);font-size:9px;opacity:.55;animation:twinkle 2.8s infinite alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.65)}}
+.content{position:relative;z-index:2;width:100%;max-width:340px;text-align:center;display:flex;flex-direction:column;align-items:center;animation:fade .65s ease}
+@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.kicker{font-size:8px;letter-spacing:2.1px;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+.rule{width:34px;height:1px;background:var(--gold);margin:-15px auto 26px;opacity:.8}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp( thirty, 9vw, 39px);font-size:clamp(30px,8.4vw,39px);line-height:1.12;margin:0 0 25px;color:#f4efe7}
+h1 em{font-style:normal;color:#d8b66f}
+p{font-size:11px;line-height:1.9;font-weight:300;letter-spacing:.1px;max-width:290px;margin:0 auto 18px;color:#e5e2dc}
+.sub{font-size:9px;color:var(--gold);letter-spacing:.7px;line-height:1.7;margin-bottom:26px}
+button{border:0;background:linear-gradient(120deg,#d6b775,#b99450);color:#101827;padding:13px 27px;min-width:150px;border-radius:3px;font-family:Montserrat,sans-serif;font-size:9px;font-weight:500;letter-spacing:1.2px;cursor:pointer;box-shadow:0 5px 18px #0005;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.footer{position:absolute;bottom:54px;left:0;width:100%;text-align:center;font-size:7px;letter-spacing:1.7px;color:#8290a5;text-transform:uppercase;z-index:2}
+.nav{display:flex;gap:12px;margin-top:22px}
+.nav button{min-width:105px;padding:11px 16px}
+.nav .back{background:transparent;color:var(--gold);border:1px solid rgba(201,164,94,.55)}
+.counter{font-size:8px;color:#9ba5b5;letter-spacing:1.5px;margin-top:20px}
+.hidden{display:none}
+@media(min-width:600px){.card{height:min(90vh,860px);border-radius:8px;box-shadow:0 25px 90px #0009}}
+@media(max-height:680px){.card{min-height:0;height:100svh}.kicker{margin-bottom:20px}h1{margin-bottom:18px}p{margin-bottom:12px}.footer{bottom:35px}}
+</style>
+</head>
+<body>
+<main class="card">
+ <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
+ <div id="stars"></div>
+ <section class="content" id="content" aria-live="polite"></section>
+ <div class="footer">A personal birthday greeting</div>
+</main>
+<script>
+const pages = [
+ {k:"A DAY WORTH CELEBRATING", title:"Selamat<br><em>Ulang Tahun,</em><br>Pak.", sub:"Pangidoan Adventus Ambarita,<br>S.Kom., M.A.P.", body:"Sebuah apresiasi dan doa terbaik<br>di hari yang istimewa.", button:"BUKA UCAPAN", foot:"A PERSONAL BIRTHDAY GREETING"},
+ {k:"SELAMAT ULANG TAHUN", title:"Selamat ulang tahun,<br><em>Pak Pangidoan.</em>", body:"Semoga Bapak senantiasa<br>diberikan kesehatan,<br>kebahagiaan, dan ketenangan<br>dalam menjalani setiap hari.<br><br>Semoga segala urusan serta<br>tanggung jawab Bapak selalu<br>diberi kelancaran.", foot:"01 / DOA TERBAIK"},
+ {k:"DENGAN PENUH PENGHARGAAN", title:"Terima kasih atas<br><em>ilmu, waktu, dan</em><br>dedikasi yang Bapak berikan.", body:"Bimbingan dan pengetahuan<br>yang Bapak bagikan menjadi<br>bekal berharga bagi kami<br>sebagai mahasiswa.", foot:"02 / TERIMA KASIH"},
+ {k:"BEST WISHES FOR THE YEAR AHEAD", title:"Semoga setiap<br><em>kebaikan yang Bapak</em><br>tanamkan terus<br><em>memberikan manfaat.</em>", body:"Semoga tahun yang baru membawa<br>lebih banyak kesempatan,<br>pencapaian, serta kebahagiaan.", foot:"03 / HARAPAN TERBAIK"},
+ {k:"WITH RESPECT", title:"With respect,<br><em>and best wishes.</em>", body:"Hormat saya.<br><br><span style='font-size:9px;letter-spacing:1.2px;color:#c9a45e'>PANGIDOAN ADVENTUS AMBARITA</span>", foot:"SELAMAT ULANG TAHUN, PAK"}
+];
+let current=0;
+const content=document.getElementById('content');
+function render(){
+ const p=pages[current];
+ content.innerHTML=`<div class="kicker">${p.k}</div><div class="rule"></div><h1>${p.title}</h1>${p.sub?`<div class="sub">${p.sub}</div>`:''}<p>${p.body}</p>${current===0?`<button id="next">BUKA UCAPAN</button>`:`<div class="nav">${current>1?'<button class="back" id="prev">SEBELUMNYA</button>':''}<button id="next">${current===pages.length-1?'ULANGI':'LANJUTKAN'}</button></div><div class="counter">${String(current).padStart(2,'0')} / ${pages.length-1}</div>`}`;
+ document.getElementById('next').onclick=()=>{current=current===pages.length-1?0:current+1;render()};
+ const prev=document.getElementById('prev');if(prev)prev.onclick=()=>{current--;render()};
+}
+for(let i=0;i<34;i++){const s=document.createElement('span');s.className='star';s.textContent=Math.random()>.5?'✧':'·';s.style.left=(5+Math.random()*90)+'%';s.style.top=(5+Math.random()*90)+'%';s.style.animationDelay=(Math.random()*3)+'s';document.getElementById('stars').appendChild(s)}
+render();
+</script>
+</body>
+</html>
